@@ -4,428 +4,446 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111c35">
-<title>Kundenverwaltung Pro</title>
+<meta name="description" content="Kundenverwaltung Pro - Kunden und Aufträge professionell verwalten.">
+<title>Kundenverwaltung Pro 3.0</title>
 <style>
-:root{
- --navy:#111c35;--blue:#526cf5;--blue2:#edf0ff;
- --bg:#f5f7fb;--white:#fff;--text:#202b43;
- --muted:#8993a8;--border:#e9edf4;
- --green:#168c68;--red:#d65353;--orange:#c58b32;
+:root {
+  --navy:#14213d;--blue:#2563eb;--light:#f3f6fc;
+  --white:#fff;--text:#1e293b;--muted:#64748b;
+  --green:#16a34a;--red:#dc2626;--border:#e2e8f0;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--text)}
-button,input,select{font:inherit}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--text)}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .layout{display:flex;min-height:100vh}
-.sidebar{width:245px;background:var(--navy);color:#fff;padding:27px 17px;flex-shrink:0;display:flex;flex-direction:column}
-.logo{font-size:22px;font-weight:800;margin:4px 10px 42px;letter-spacing:-.8px}
-.logo span{color:#8fa4ff}
-.menu-label{font-size:10px;letter-spacing:1.5px;color:#8190b2;margin:15px 12px}
-.nav{display:flex;align-items:center;gap:13px;padding:13px 14px;margin:4px 0;border-radius:10px;color:#bdc8e1;font-size:13px;cursor:pointer;transition:.2s}
-.nav:hover,.nav.active{background:#29395f;color:#fff}
-.nav-icon{font-size:18px;width:22px;text-align:center}
-.sidebar-bottom{margin-top:auto;border-top:1px solid #34415e;padding:20px 10px 5px;color:#8e9bb8;font-size:11px;line-height:1.8}
-.main{flex:1;min-width:0;padding:30px 35px;max-width:1600px;margin:auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:29px}
-.welcome small{font-size:12px;color:var(--muted)}
-h1{font-size:26px;margin:7px 0 0;letter-spacing:-.5px}
-.profile{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:bold}
-.avatar{width:39px;height:39px;border-radius:50%;background:#e7ebff;color:#526cf5;display:grid;place-items:center}
-.page{display:none}.page.active{display:block}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.card,.panel{background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 4px 20px #1e315008}
-.card{padding:19px}
-.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}
-.stat-icon{width:37px;height:37px;border-radius:11px;background:var(--blue2);display:grid;place-items:center;color:var(--blue);font-size:18px}
-.stat-number{font-size:27px;font-weight:800;margin:17px 0 6px;letter-spacing:-.7px}
-.stat-note{font-size:11px;color:var(--green)}
-.section-title{font-size:16px;font-weight:700;margin:28px 0 15px}
-.grid-two{display:grid;grid-template-columns:1.4fr 1fr;gap:17px;margin-top:18px}
-.panel{padding:20px;min-width:0}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.panel-head h3{font-size:14px;margin:0}
-.muted{font-size:11px;color:var(--muted)}
-.activity{display:flex;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
-.activity:last-child{border:0}
-.activity-icon{width:34px;height:34px;border-radius:10px;background:#f0f2ff;color:var(--blue);display:grid;place-items:center}
-.activity strong{font-size:11px}
-.activity p{font-size:10px;color:var(--muted);margin:5px 0 0}
-.bar-row{margin:17px 0}
-.bar-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px}
-.bar{height:8px;border-radius:20px;background:#edf0f7;overflow:hidden}
-.bar i{height:100%;display:block;background:var(--blue);border-radius:20px}
-.btn{border:0;background:var(--blue);color:white;border-radius:9px;padding:11px 15px;font-size:11px;font-weight:700;transition:.2s}
-.btn:hover{background:#3d56df}
-.btn-light{background:#edf0ff;color:#526cf5}
-.btn-light:hover{background:#dfe5ff}
-.btn-danger{background:#fff0f0;color:var(--red)}
-.btn-danger:hover{background:#ffe0e0}
-.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:16px}
-.search{flex:1;min-width:150px}
-input,select{border:1px solid #e3e8f0;background:white;color:var(--text);padding:11px 12px;border-radius:9px;font-size:12px;outline:none;min-width:0}
-input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #526cf51a}
-.table-wrap{width:100%;overflow-x:auto}
-table{width:100%;border-collapse:collapse;white-space:nowrap}
-th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--border);font-size:10px;color:var(--muted);letter-spacing:.5px}
-td{padding:14px 10px;border-bottom:1px solid var(--border);font-size:11px}
-tbody tr:hover{background:#fafbff}
-.person{display:flex;align-items:center;gap:9px}
-.mini-avatar{width:32px;height:32px;border-radius:50%;background:#eaf0ff;color:#526cf5;display:grid;place-items:center;font-weight:bold}
-.status{display:inline-block;padding:6px 9px;border-radius:20px;background:#e7f7ef;color:#16845c;font-size:10px}
-.status.pending{background:#fff3dc;color:#a16c17}
-.status.cancel{background:#ffeded;color:#c14c4c}
+.sidebar{width:245px;background:var(--navy);color:white;padding:25px 16px;flex-shrink:0}
+.logo{font-size:22px;font-weight:bold;margin:0 10px 35px}
+.logo span{color:#60a5fa}
+.nav-title{color:#94a3b8;font-size:11px;text-transform:uppercase;margin:25px 10px 10px}
+.nav-btn{display:block;width:100%;padding:13px;border:0;border-radius:9px;background:transparent;color:#cbd5e1;text-align:left;margin:5px 0}
+.nav-btn:hover,.nav-btn.active{background:#263b60;color:white}
+.main{flex:1;min-width:0;padding:28px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+.topbar h1{font-size:25px;margin:0 0 6px}
+.muted{color:var(--muted);font-size:13px}
+.panel,.stat{background:white;border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}
+.stat-label{font-size:13px;color:var(--muted)}
+.stat-value{font-size:28px;font-weight:bold;margin-top:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:8px;background:white;color:var(--text)}
+.toolbar input{flex:1;min-width:180px}
+.btn{border:0;background:var(--blue);color:white;padding:11px 16px;border-radius:8px;font-weight:600}
+.btn.secondary{background:#e8eef9;color:var(--navy)}
+.btn.danger{background:#fee2e2;color:#991b1b}
+.btn.success{background:#dcfce7;color:#166534}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--border);font-size:13px}
+th{color:var(--muted);font-weight:600}
 .actions{display:flex;gap:6px}
-.action{border:0;border-radius:7px;padding:7px 9px;background:#edf0ff;color:#526cf5;font-size:12px}
-.action.delete{background:#fff0f0;color:#d65353}
-.empty{text-align:center;padding:30px 12px;color:var(--muted);font-size:12px}
-.count-label{font-size:11px;color:var(--muted);margin-top:12px}
-.notice{font-size:10px;color:var(--muted);line-height:1.7;margin:22px 0}
-.modal{display:none;position:fixed;inset:0;background:#101a35a8;z-index:10;align-items:center;justify-content:center;padding:15px}
-.modal.show{display:flex}
-.modal-box{background:white;border-radius:16px;padding:24px;width:100%;max-width:440px;max-height:90vh;overflow:auto}
-.modal-box h2{font-size:18px;margin:0 0 20px}
-.field{margin:13px 0}
-.field label{display:block;font-size:11px;font-weight:bold;margin-bottom:7px}
-.field input,.field select{width:100%}
-.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
-.toast{position:fixed;bottom:22px;right:22px;background:#172554;color:white;padding:13px 18px;border-radius:10px;font-size:12px;box-shadow:0 5px 20px #0002;display:none;z-index:20}
-.toast.show{display:block}
-@media(max-width:1000px){
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .grid-two{grid-template-columns:1fr}
-}
+.small-btn{border:0;border-radius:6px;padding:7px 9px;background:#e8eef9;color:var(--navy)}
+.small-btn.delete{background:#fee2e2;color:#991b1b}
+.badge{padding:5px 9px;border-radius:20px;font-size:11px;background:#e0e7ff;color:#3730a3}
+.badge.done{background:#dcfce7;color:#166534}
+.badge.pending{background:#fef3c7;color:#92400e}
+.badge.cancelled{background:#fee2e2;color:#991b1b}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+.field.full{grid-column:1/-1}
+.hidden{display:none!important}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+.toast{position:fixed;bottom:20px;right:20px;background:#14213d;color:white;padding:13px 18px;border-radius:9px;display:none;z-index:100}
+.modal-backdrop{position:fixed;inset:0;background:#0f172a99;display:flex;align-items:center;justify-content:center;padding:15px;z-index:50}
+.modal-card{background:white;border-radius:15px;padding:23px;width:100%;max-width:560px;max-height:90vh;overflow:auto}
+.modal-card h2{margin-top:0}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.detail-item{background:#f8fafc;padding:14px;border-radius:9px;overflow-wrap:anywhere}
+.detail-item small{color:var(--muted);display:block;margin-bottom:6px}
+.chart-area{display:flex;align-items:end;gap:18px;height:190px;padding:15px 5px 0;border-bottom:1px solid var(--border)}
+.bar-group{flex:1;text-align:center;min-width:30px}
+.bar{width:100%;max-width:55px;margin:auto;background:#3b82f6;border-radius:7px 7px 0 0;min-height:3px}
+.bar-label{font-size:11px;color:var(--muted);margin-top:8px}
+.activity{padding:12px 0;border-bottom:1px solid var(--border);font-size:13px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){
- .layout{display:block}
- .sidebar{width:100%;padding:13px 12px}
- .logo{margin:3px 8px 12px}
- .menu-label,.sidebar-bottom{display:none}
- .navs{display:flex;overflow-x:auto;gap:3px}
- .nav{white-space:nowrap;padding:10px;font-size:11px}
- .nav-icon{font-size:15px}
- .main{padding:20px 13px}
- .topbar{margin-bottom:22px}
- h1{font-size:21px}
- .card{padding:13px}
- .stat-number{font-size:23px}
- .profile-name{display:none}
- .panel{padding:14px}
- .panel-head{align-items:flex-start}
- .btn{padding:10px 11px}
- .toolbar{gap:7px}
+ .layout{display:block}.sidebar{width:100%;padding:15px}
+ .logo{margin:0 0 12px}.nav-title{display:none}
+ .nav-btn{display:inline-block;width:auto;padding:9px}
+ .main{padding:16px}.topbar{align-items:flex-start;flex-direction:column}
+ .form-grid,.detail-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
 }
 </style>
 </head>
 <body>
 <div class="layout">
 <aside class="sidebar">
- <div class="logo">Kunden<span>Pro.</span></div>
- <div class="menu-label">HAUPTMENÜ</div>
- <div class="navs">
-  <div class="nav active" onclick="showPage('dashboard',this)"><span class="nav-icon">▦</span>Dashboard</div>
-  <div class="nav" onclick="showPage('customers',this)"><span class="nav-icon">♙</span>Kunden</div>
-  <div class="nav" onclick="showPage('orders',this)"><span class="nav-icon">▤</span>Aufträge</div>
- </div>
- <div class="sidebar-bottom">Kundenverwaltung Pro<br>Version 2.0<br>Digital Business Management</div>
+ <div class="logo">Kunden<span>Pro</span></div>
+ <div class="nav-title">Hauptmenü</div>
+ <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
+ <button class="nav-btn" data-page="customers">♙ Kunden</button>
+ <button class="nav-btn" data-page="orders">▤ Aufträge</button>
+ <button class="nav-btn" data-page="statistics">▥ Statistiken</button>
+ <div class="nav-title">Daten</div>
+ <button class="nav-btn" data-page="settings">⚙ Einstellungen</button>
 </aside>
-
 <main class="main">
 <header class="topbar">
- <div class="welcome"><small>Willkommen zurück 👋</small><h1 id="pageTitle">Dashboard</h1></div>
- <div class="profile"><div class="avatar">DP</div><span class="profile-name">Demo Profil</span></div>
+ <div><h1 id="pageTitle">Dashboard</h1><div class="muted">Willkommen bei Kundenverwaltung Pro</div></div>
+ <button class="btn" onclick="showCustomerForm()">+ Neuer Kunde</button>
 </header>
 
-<section class="page active" id="dashboard">
+<section id="dashboard" class="page">
  <div class="stats">
-  <div class="card"><div class="stat-top">Gesamtkunden <span class="stat-icon">♙</span></div><div class="stat-number" id="customerCount">0</div><div class="stat-note">Registrierte Kunden</div></div>
-  <div class="card"><div class="stat-top">Alle Aufträge <span class="stat-icon">▤</span></div><div class="stat-number" id="orderCount">0</div><div class="stat-note">Erfasste Aufträge</div></div>
-  <div class="card"><div class="stat-top">Offene Aufträge <span class="stat-icon">◷</span></div><div class="stat-number" id="openCount">0</div><div class="stat-note">Noch nicht abgeschlossen</div></div>
-  <div class="card"><div class="stat-top">Gesamtumsatz <span class="stat-icon">€</span></div><div class="stat-number" id="revenue">0 €</div><div class="stat-note">Ohne stornierte Aufträge</div></div>
+  <div class="stat"><div class="stat-label">Kunden insgesamt</div><div class="stat-value" id="statCustomers">0</div></div>
+  <div class="stat"><div class="stat-label">Aufträge insgesamt</div><div class="stat-value" id="statOrders">0</div></div>
+  <div class="stat"><div class="stat-label">Offene Aufträge</div><div class="stat-value" id="statOpen">0</div></div>
+  <div class="stat"><div class="stat-label">Abgeschlossene Aufträge</div><div class="stat-value" id="statDone">0</div></div>
  </div>
- <div class="grid-two">
-  <div class="panel">
-   <div class="panel-head"><h3>Letzte Aktivitäten</h3><span class="muted">Aktuell</span></div>
-   <div id="activityList"><div class="empty">Noch keine Aktivitäten vorhanden.</div></div>
-  </div>
-  <div class="panel">
-   <div class="panel-head"><h3>Auftragsstatus</h3><span class="muted">Übersicht</span></div>
-   <div id="statusChart"></div>
-  </div>
- </div>
- <div class="section-title">Schnellzugriff</div>
- <div class="panel">
-  <div class="toolbar" style="margin:0">
-   <button class="btn" onclick="openCustomer()">+ Neuen Kunden hinzufügen</button>
-   <button class="btn btn-light" onclick="openOrder()">+ Neuen Auftrag erstellen</button>
-   <button class="btn btn-light" onclick="exportAll()">↓ Alle Daten exportieren</button>
-  </div>
- </div>
+ <div class="panel"><h3>Letzte Aktivitäten</h3><div id="recentActivities" class="muted">Noch keine Aktivitäten vorhanden.</div></div>
+ <div class="panel"><h3>Neueste Aufträge</h3><div id="latestOrders"></div></div>
 </section>
 
-<section class="page" id="customers">
+<section id="customers" class="page hidden">
  <div class="panel">
-  <div class="panel-head"><h3>Kundenverwaltung</h3><button class="btn" onclick="openCustomer()">+ Neuer Kunde</button></div>
+  <h3>Kundenverwaltung</h3>
   <div class="toolbar">
-   <input class="search" id="customerSearch" placeholder="Kunden suchen..." oninput="renderCustomers()">
-   <button class="btn btn-light" onclick="exportCustomers()">↓ CSV Export</button>
+   <input id="customerSearch" placeholder="Kunden suchen..." oninput="renderCustomers()">
+   <button class="btn" onclick="showCustomerForm()">+ Kunde hinzufügen</button>
+   <button class="btn secondary" onclick="exportCustomers()">CSV Export</button>
   </div>
   <div class="table-wrap"><table>
-   <thead><tr><th>KUNDE</th><th>E-MAIL</th><th>TELEFON</th><th>REGISTRIERT</th><th>AKTIONEN</th></tr></thead>
-   <tbody id="customerRows"></tbody>
+   <thead><tr><th>Name</th><th>E-Mail</th><th>Telefon</th><th>Registriert</th><th>Aktionen</th></tr></thead>
+   <tbody id="customerTable"></tbody>
   </table></div>
-  <div id="customerEmpty" class="empty">Noch keine Kunden vorhanden.</div>
-  <div class="count-label" id="customerCountLabel"></div>
  </div>
 </section>
 
-<section class="page" id="orders">
+<section id="orders" class="page hidden">
  <div class="panel">
-  <div class="panel-head"><h3>Auftragsverwaltung</h3><button class="btn" onclick="openOrder()">+ Neuer Auftrag</button></div>
+  <h3>Auftragsverwaltung</h3>
   <div class="toolbar">
-   <input class="search" id="orderSearch" placeholder="Aufträge suchen..." oninput="renderOrders()">
+   <input id="orderSearch" placeholder="Aufträge suchen..." oninput="renderOrders()">
    <select id="statusFilter" onchange="renderOrders()">
-    <option value="">Alle Status</option>
-    <option>Offen</option>
-    <option>In Bearbeitung</option>
-    <option>Abgeschlossen</option>
-    <option>Storniert</option>
+    <option value="">Alle Status</option><option>Offen</option><option>In Bearbeitung</option><option>Abgeschlossen</option><option>Storniert</option>
    </select>
-   <button class="btn btn-light" onclick="exportOrders()">↓ CSV Export</button>
+   <button class="btn" onclick="showOrderForm()">+ Neuer Auftrag</button>
+   <button class="btn secondary" onclick="exportOrders()">CSV Export</button>
   </div>
   <div class="table-wrap"><table>
-   <thead><tr><th>AUFTRAG</th><th>KUNDE</th><th>BETRAG</th><th>STATUS</th><th>DATUM</th><th>AKTIONEN</th></tr></thead>
-   <tbody id="orderRows"></tbody>
+   <thead><tr><th>Auftrag</th><th>Kunde</th><th>Datum</th><th>Status</th><th>Aktionen</th></tr></thead>
+   <tbody id="orderTable"></tbody>
   </table></div>
-  <div id="orderEmpty" class="empty">Noch keine Aufträge vorhanden.</div>
-  <div class="count-label" id="orderCountLabel"></div>
  </div>
 </section>
 
-<p class="notice">Hinweis: Die Daten werden lokal in diesem Browser gespeichert. Für mehrere Benutzer und gemeinsame Unternehmensdaten wird später eine sichere Datenbank benötigt. Bitte keine echten sensiblen Kundendaten in dieser Demo speichern.</p>
+<section id="statistics" class="page hidden">
+ <div class="stats">
+  <div class="stat"><div class="stat-label">Kunden</div><div class="stat-value" id="chartCustomers">0</div></div>
+  <div class="stat"><div class="stat-label">Aufträge</div><div class="stat-value" id="chartOrders">0</div></div>
+ </div>
+ <div class="panel"><h3>Aufträge nach Status</h3><div id="statusChart" class="chart-area"></div></div>
+ <div class="panel"><h3>Kundenübersicht</h3><p id="customerInsight" class="muted"></p></div>
+</section>
+
+<section id="settings" class="page hidden">
+ <div class="panel">
+  <h3>Einstellungen & Demo-Daten</h3>
+  <p class="muted">Lade Beispieldaten oder lösche alle lokalen Daten.</p>
+  <div class="toolbar">
+   <button class="btn" onclick="loadDemoData()">Demo-Daten laden</button>
+   <button class="btn danger" onclick="clearAllData()">Alle Daten löschen</button>
+  </div>
+  <p class="muted">Die Daten werden lokal in diesem Browser gespeichert. Sie sind nicht automatisch auf anderen Geräten verfügbar.</p>
+ </div>
+ <div class="panel">
+  <h3>Datensicherung</h3>
+  <p class="muted">Exportiere Kunden und Aufträge als CSV-Dateien.</p>
+  <div class="toolbar">
+   <button class="btn secondary" onclick="exportCustomers()">Kunden exportieren</button>
+   <button class="btn secondary" onclick="exportOrders()">Aufträge exportieren</button>
+  </div>
+ </div>
+</section>
 </main>
 </div>
-
-<div class="modal" id="customerModal">
- <div class="modal-box">
-  <h2 id="customerModalTitle">Neuen Kunden hinzufügen</h2>
-  <form id="customerForm">
-   <input type="hidden" id="customerId">
-   <div class="field"><label>Vollständiger Name *</label><input id="customerName" required maxlength="100" placeholder="Vor- und Nachname"></div>
-   <div class="field"><label>E-Mail-Adresse *</label><input id="customerEmail" type="email" required maxlength="150" placeholder="name@example.de"></div>
-   <div class="field"><label>Telefonnummer</label><input id="customerPhone" maxlength="30" placeholder="+49 ..."></div>
-   <div class="modal-actions"><button type="button" class="btn btn-light" onclick="closeModal('customerModal')">Abbrechen</button><button class="btn">Speichern</button></div>
-  </form>
- </div>
-</div>
-
-<div class="modal" id="orderModal">
- <div class="modal-box">
-  <h2 id="orderModalTitle">Neuen Auftrag erstellen</h2>
-  <form id="orderForm">
-   <input type="hidden" id="orderId">
-   <div class="field"><label>Kunde *</label><select id="orderCustomer" required></select></div>
-   <div class="field"><label>Auftragsbetrag (€) *</label><input id="orderAmount" type="number" min="0" step="0.01" required placeholder="250.00"></div>
-   <div class="field"><label>Status</label><select id="orderStatus"><option>Offen</option><option>In Bearbeitung</option><option>Abgeschlossen</option><option>Storniert</option></select></div>
-   <div class="modal-actions"><button type="button" class="btn btn-light" onclick="closeModal('orderModal')">Abbrechen</button><button class="btn">Speichern</button></div>
-  </form>
- </div>
-</div>
-<div class="toast" id="toast"></div>
+<div id="modal" class="hidden"></div>
+<div id="toast" class="toast" role="status"></div>
 
 <script>
-const readData=(key)=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}};
-let customers=readData('kp2_customers');
-let orders=readData('kp2_orders');
-let activities=readData('kp2_activities');
+"use strict";
 
-function persist(){
- localStorage.setItem('kp2_customers',JSON.stringify(customers));
- localStorage.setItem('kp2_orders',JSON.stringify(orders));
- localStorage.setItem('kp2_activities',JSON.stringify(activities));
- updateDashboard();
-}
-function safe(value){
- return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-function notify(message){
- const t=document.getElementById('toast');
- t.textContent=message;t.classList.add('show');
- setTimeout(()=>t.classList.remove('show'),2400);
-}
-function logActivity(message){
- activities.unshift({message,time:new Date().toLocaleString('de-DE')});
- activities=activities.slice(0,8);
-}
-function showPage(id,element){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
- element.classList.add('active');
- document.getElementById('pageTitle').textContent={
-  dashboard:'Dashboard',customers:'Kundenverwaltung',orders:'Auftragsverwaltung'
- }[id];
- if(id==='customers')renderCustomers();
- if(id==='orders')renderOrders();
-}
-function closeModal(id){document.getElementById(id).classList.remove('show')}
+const STORAGE = {
+ customers:"kp3_customers",
+ orders:"kp3_orders",
+ activities:"kp3_activities"
+};
 
-function openCustomer(id){
- const form=document.getElementById('customerForm');
- form.reset();document.getElementById('customerId').value='';
- document.getElementById('customerModalTitle').textContent='Neuen Kunden hinzufügen';
- if(id){
-  const c=customers.find(x=>x.id===id);if(!c)return;
-  document.getElementById('customerId').value=c.id;
-  document.getElementById('customerName').value=c.name;
-  document.getElementById('customerEmail').value=c.email;
-  document.getElementById('customerPhone').value=c.phone||'';
-  document.getElementById('customerModalTitle').textContent='Kunden bearbeiten';
- }
- document.getElementById('customerModal').classList.add('show');
+function loadData(key){
+ try{
+  const value=JSON.parse(localStorage.getItem(key)||"[]");
+  return Array.isArray(value)?value:[];
+ }catch(error){return []}
 }
-document.getElementById('customerForm').addEventListener('submit',e=>{
- e.preventDefault();
- const id=document.getElementById('customerId').value;
- const data={
-  name:document.getElementById('customerName').value.trim(),
-  email:document.getElementById('customerEmail').value.trim(),
-  phone:document.getElementById('customerPhone').value.trim()
- };
- if(!data.name||!data.email)return;
- if(customers.some(c=>c.email.toLowerCase()===data.email.toLowerCase()&&c.id!==id)){
-  notify('Diese E-Mail-Adresse ist bereits vorhanden.');return;
- }
- if(id){
-  const c=customers.find(x=>x.id===id);
-  if(c){Object.assign(c,data);orders.forEach(o=>{if(o.customerId===id)o.customerName=data.name;});}
-  logActivity('Kundendaten wurden aktualisiert.');
- }else{
-  customers.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),...data,createdAt:new Date().toISOString()});
-  logActivity('Neuer Kunde hinzugefügt: '+data.name);
- }
- persist();renderCustomers();renderOrders();closeModal('customerModal');notify('Kundendaten gespeichert.');
-});
+let customers=loadData(STORAGE.customers);
+let orders=loadData(STORAGE.orders);
+let activities=loadData(STORAGE.activities);
+
+function saveData(){
+ try{
+  localStorage.setItem(STORAGE.customers,JSON.stringify(customers));
+  localStorage.setItem(STORAGE.orders,JSON.stringify(orders));
+  localStorage.setItem(STORAGE.activities,JSON.stringify(activities));
+ }catch(error){toast("Speichern fehlgeschlagen. Speicherplatz prüfen.");}
+}
+function uid(){
+ return window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+}
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[char]);
+}
+function toast(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;el.style.display="block";
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>el.style.display="none",2800);
+}
+function dateToday(){return new Date().toISOString().slice(0,10)}
+function formatDate(value){
+ if(!value)return "—";
+ const date=new Date(value+"T00:00:00");
+ return isNaN(date)?"—":date.toLocaleDateString("de-DE");
+}
+function addActivity(message){
+ activities.unshift({id:uid(),message,date:new Date().toISOString()});
+ activities=activities.slice(0,12);
+}
+function showPage(page){
+ document.querySelectorAll(".page").forEach(el=>el.classList.add("hidden"));
+ document.getElementById(page).classList.remove("hidden");
+ document.querySelectorAll(".nav-btn").forEach(btn=>btn.classList.toggle("active",btn.dataset.page===page));
+ const titles={dashboard:"Dashboard",customers:"Kundenverwaltung",orders:"Auftragsverwaltung",statistics:"Statistiken",settings:"Einstellungen"};
+ document.getElementById("pageTitle").textContent=titles[page]||"Dashboard";
+ refreshAll();
+}
+document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
+
+function openModal(content){
+ const modal=document.getElementById("modal");
+ modal.className="modal-backdrop";
+ modal.innerHTML='<div class="modal-card">'+content+'</div>';
+ modal.addEventListener("click",function closeOutside(event){
+  if(event.target===modal)closeModal();
+ },{once:true});
+}
+function closeModal(){
+ const modal=document.getElementById("modal");
+ modal.className="hidden";modal.innerHTML="";
+}
+function showCustomerForm(id=null){
+ const customer=customers.find(c=>c.id===id)||{};
+ openModal(`
+ <h2>${id?"Kunde bearbeiten":"Neuen Kunden hinzufügen"}</h2>
+ <form id="customerForm" class="form-grid">
+  <div class="field"><label for="firstName">Vorname *</label><input id="firstName" required maxlength="60" value="${escapeHTML(customer.firstName||"")}"></div>
+  <div class="field"><label for="lastName">Nachname *</label><input id="lastName" required maxlength="60" value="${escapeHTML(customer.lastName||"")}"></div>
+  <div class="field"><label for="email">E-Mail *</label><input id="email" type="email" required maxlength="120" value="${escapeHTML(customer.email||"")}"></div>
+  <div class="field"><label for="phone">Telefon</label><input id="phone" maxlength="30" value="${escapeHTML(customer.phone||"")}"></div>
+  <div class="field full"><label for="address">Adresse</label><input id="address" maxlength="150" value="${escapeHTML(customer.address||"")}"></div>
+  <div class="field full"><label for="notes">Notizen</label><textarea id="notes" rows="3" maxlength="500">${escapeHTML(customer.notes||"")}</textarea></div>
+  <div class="field full modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Abbrechen</button><button class="btn" type="submit">Speichern</button></div>
+ </form>`);
+ document.getElementById("customerForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  const firstName=document.getElementById("firstName").value.trim();
+  const lastName=document.getElementById("lastName").value.trim();
+  const email=document.getElementById("email").value.trim().toLowerCase();
+  const phone=document.getElementById("phone").value.trim();
+  const address=document.getElementById("address").value.trim();
+  const notes=document.getElementById("notes").value.trim();
+  if(!firstName||!lastName||!email){toast("Bitte Pflichtfelder ausfüllen.");return;}
+  const duplicate=customers.some(c=>c.email.toLowerCase()===email&&c.id!==id);
+  if(duplicate){toast("Diese E-Mail-Adresse ist bereits registriert.");return;}
+  const data={id:id||uid(),firstName,lastName,email,phone,address,notes,createdAt:customer.createdAt||dateToday()};
+  if(id){
+   customers=customers.map(c=>c.id===id?data:c);
+   addActivity("Kundendaten bearbeitet: "+firstName+" "+lastName);
+  }else{
+   customers.push(data);
+   addActivity("Neuer Kunde hinzugefügt: "+firstName+" "+lastName);
+  }
+  saveData();closeModal();refreshAll();toast("Kunde erfolgreich gespeichert.");
+ });
+}
 function renderCustomers(){
- const q=(document.getElementById('customerSearch').value||'').toLowerCase();
- const list=customers.filter(c=>(c.name+' '+c.email+' '+(c.phone||'')).toLowerCase().includes(q));
- document.getElementById('customerRows').innerHTML=list.map(c=>`
+ const query=(document.getElementById("customerSearch")?.value||"").toLowerCase();
+ const filtered=customers.filter(c=>(c.firstName+" "+c.lastName+" "+c.email+" "+c.phone).toLowerCase().includes(query));
+ const body=document.getElementById("customerTable");
+ if(!body)return;
+ body.innerHTML=filtered.length?filtered.map(c=>`
  <tr>
- <td><div class="person"><div class="mini-avatar">${safe(c.name.charAt(0).toUpperCase())}</div><strong>${safe(c.name)}</strong></div></td>
- <td>${safe(c.email)}</td><td>${safe(c.phone||'—')}</td>
- <td>${c.createdAt?new Date(c.createdAt).toLocaleDateString('de-DE'):'—'}</td>
- <td><div class="actions"><button class="action" onclick="openCustomer('${safe(c.id)}')" title="Bearbeiten">✎</button><button class="action delete" onclick="deleteCustomer('${safe(c.id)}')" title="Löschen">✕</button></div></td>
- </tr>`).join('');
- document.getElementById('customerEmpty').style.display=list.length?'none':'block';
- document.getElementById('customerCountLabel').textContent=list.length+' von '+customers.length+' Kunden';
+  <td><strong>${escapeHTML(c.firstName)} ${escapeHTML(c.lastName)}</strong></td>
+  <td>${escapeHTML(c.email)}</td><td>${escapeHTML(c.phone||"—")}</td>
+  <td>${formatDate(c.createdAt)}</td>
+  <td><div class="actions">
+   <button class="small-btn" onclick="viewCustomer('${c.id}')">Details</button>
+   <button class="small-btn" onclick="showCustomerForm('${c.id}')">Bearbeiten</button>
+   <button class="small-btn delete" onclick="deleteCustomer('${c.id}')">Löschen</button>
+  </div></td>
+ </tr>`).join(""):'<tr><td colspan="5" class="empty">Keine Kunden gefunden.</td></tr>';
+}
+function viewCustomer(id){
+ const c=customers.find(x=>x.id===id);if(!c)return;
+ const related=orders.filter(o=>o.customerId===id);
+ openModal(`
+ <h2>Kundendetails</h2>
+ <div class="detail-grid">
+  <div class="detail-item"><small>Name</small><strong>${escapeHTML(c.firstName)} ${escapeHTML(c.lastName)}</strong></div>
+  <div class="detail-item"><small>E-Mail</small>${escapeHTML(c.email)}</div>
+  <div class="detail-item"><small>Telefon</small>${escapeHTML(c.phone||"—")}</div>
+  <div class="detail-item"><small>Registriert am</small>${formatDate(c.createdAt)}</div>
+  <div class="detail-item" style="grid-column:1/-1"><small>Adresse</small>${escapeHTML(c.address||"—")}</div>
+  <div class="detail-item" style="grid-column:1/-1"><small>Notizen</small>${escapeHTML(c.notes||"Keine Notizen")}</div>
+ </div>
+ <h3>Aufträge (${related.length})</h3>
+ ${related.length?related.map(o=>`<div class="activity">${escapeHTML(o.title)} — ${escapeHTML(o.status)}</div>`).join(""):'<p class="muted">Keine Aufträge vorhanden.</p>'}
+ <div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Schließen</button><button class="btn" onclick="closeModal();showCustomerForm('${c.id}')">Bearbeiten</button></div>`);
 }
 function deleteCustomer(id){
  const c=customers.find(x=>x.id===id);if(!c)return;
- if(orders.some(o=>o.customerId===id)){
-  if(!confirm('Dieser Kunde hat noch Aufträge. Möchtest du den Kunden und seine Aufträge löschen?'))return;
-  orders=orders.filter(o=>o.customerId!==id);
- }else if(!confirm('Diesen Kunden wirklich löschen?'))return;
+ if(orders.some(o=>o.customerId===id)){toast("Kunde hat Aufträge. Bitte zuerst die Aufträge bearbeiten.");return;}
+ if(!confirm("Diesen Kunden wirklich löschen?"))return;
  customers=customers.filter(x=>x.id!==id);
- logActivity('Kunde gelöscht: '+c.name);
- persist();renderCustomers();renderOrders();notify('Kunde gelöscht.');
+ addActivity("Kunde gelöscht: "+c.firstName+" "+c.lastName);
+ saveData();refreshAll();toast("Kunde gelöscht.");
 }
-
-function openOrder(id){
- if(!customers.length){notify('Bitte zuerst einen Kunden hinzufügen.');return}
- const form=document.getElementById('orderForm');form.reset();
- document.getElementById('orderId').value='';
- document.getElementById('orderModalTitle').textContent='Neuen Auftrag erstellen';
- document.getElementById('orderCustomer').innerHTML=customers.map(c=>`<option value="${safe(c.id)}">${safe(c.name)}</option>`).join('');
- if(id){
-  const o=orders.find(x=>x.id===id);if(!o)return;
-  document.getElementById('orderId').value=o.id;
-  document.getElementById('orderCustomer').value=o.customerId;
-  document.getElementById('orderAmount').value=o.amount;
-  document.getElementById('orderStatus').value=o.status;
-  document.getElementById('orderModalTitle').textContent='Auftrag bearbeiten';
- }
- document.getElementById('orderModal').classList.add('show');
+function showOrderForm(id=null){
+ const order=orders.find(o=>o.id===id)||{};
+ if(!customers.length){toast("Bitte zuerst einen Kunden anlegen.");return;}
+ const options=customers.map(c=>`<option value="${c.id}" ${order.customerId===c.id?"selected":""}>${escapeHTML(c.firstName)} ${escapeHTML(c.lastName)}</option>`).join("");
+ openModal(`
+ <h2>${id?"Auftrag bearbeiten":"Neuen Auftrag hinzufügen"}</h2>
+ <form id="orderForm" class="form-grid">
+  <div class="field full"><label for="orderTitle">Auftragsbezeichnung *</label><input id="orderTitle" required maxlength="100" value="${escapeHTML(order.title||"")}"></div>
+  <div class="field full"><label for="orderCustomer">Kunde *</label><select id="orderCustomer" required>${options}</select></div>
+  <div class="field"><label for="orderDate">Datum *</label><input id="orderDate" type="date" required value="${escapeHTML(order.date||dateToday())}"></div>
+  <div class="field"><label for="orderStatus">Status</label><select id="orderStatus">${["Offen","In Bearbeitung","Abgeschlossen","Storniert"].map(s=>`<option ${order.status===s?"selected":""}>${s}</option>`).join("")}</select></div>
+  <div class="field full"><label for="orderDescription">Beschreibung</label><textarea id="orderDescription" rows="3" maxlength="500">${escapeHTML(order.description||"")}</textarea></div>
+  <div class="field full modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Abbrechen</button><button type="submit" class="btn">Speichern</button></div>
+ </form>`);
+ document.getElementById("orderForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  const title=document.getElementById("orderTitle").value.trim();
+  const customerId=document.getElementById("orderCustomer").value;
+  const date=document.getElementById("orderDate").value;
+  const status=document.getElementById("orderStatus").value;
+  const description=document.getElementById("orderDescription").value.trim();
+  if(!title||!customerId||!date){toast("Bitte Pflichtfelder ausfüllen.");return;}
+  const data={id:id||uid(),title,customerId,date,status,description};
+  if(id){
+   orders=orders.map(o=>o.id===id?data:o);
+   addActivity("Auftrag bearbeitet: "+title);
+  }else{
+   orders.push(data);addActivity("Neuer Auftrag erstellt: "+title);
+  }
+  saveData();closeModal();refreshAll();toast("Auftrag erfolgreich gespeichert.");
+ });
 }
-document.getElementById('orderForm').addEventListener('submit',e=>{
- e.preventDefault();
- const id=document.getElementById('orderId').value;
- const customer=customers.find(c=>c.id===document.getElementById('orderCustomer').value);
- const amount=Number(document.getElementById('orderAmount').value);
- const status=document.getElementById('orderStatus').value;
- if(!customer||!Number.isFinite(amount)||amount<0)return;
- if(id){
-  const o=orders.find(x=>x.id===id);
-  if(o)Object.assign(o,{customerId:customer.id,customerName:customer.name,amount,status});
-  logActivity('Ein Auftrag wurde aktualisiert.');
- }else{
-  orders.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),customerId:customer.id,customerName:customer.name,amount,status,createdAt:new Date().toISOString()});
-  logActivity('Neuer Auftrag für '+customer.name+' wurde erstellt.');
- }
- persist();renderOrders();closeModal('orderModal');notify('Auftrag gespeichert.');
-});
 function renderOrders(){
- const q=(document.getElementById('orderSearch').value||'').toLowerCase();
- const filter=document.getElementById('statusFilter').value;
- const list=orders.filter(o=>(o.customerName+' '+o.status+' '+o.id).toLowerCase().includes(q)&&(!filter||o.status===filter));
- document.getElementById('orderRows').innerHTML=list.map(o=>{
-  const cls=o.status==='Abgeschlossen'?'':o.status==='Storniert'?'cancel':'pending';
-  return `<tr>
-   <td>#${safe(o.id.slice(-6))}</td><td>${safe(o.customerName)}</td>
-   <td>${Number(o.amount).toLocaleString('de-DE',{minimumFractionDigits:2})} €</td>
-   <td><span class="status ${cls}">${safe(o.status)}</span></td>
-   <td>${o.createdAt?new Date(o.createdAt).toLocaleDateString('de-DE'):'—'}</td>
-   <td><div class="actions"><button class="action" onclick="openOrder('${safe(o.id)}')" title="Bearbeiten">✎</button><button class="action delete" onclick="deleteOrder('${safe(o.id)}')" title="Löschen">✕</button></div></td>
-  </tr>`;
- }).join('');
- document.getElementById('orderEmpty').style.display=list.length?'none':'block';
- document.getElementById('orderCountLabel').textContent=list.length+' von '+orders.length+' Aufträgen';
+ const query=(document.getElementById("orderSearch")?.value||"").toLowerCase();
+ const status=document.getElementById("statusFilter")?.value||"";
+ const filtered=orders.filter(o=>{
+  const c=customers.find(x=>x.id===o.customerId);
+  const name=c?c.firstName+" "+c.lastName:"";
+  return (o.title+" "+name).toLowerCase().includes(query)&&(!status||o.status===status);
+ });
+ const body=document.getElementById("orderTable");if(!body)return;
+ body.innerHTML=filtered.length?filtered.map(o=>{
+  const c=customers.find(x=>x.id===o.customerId);
+  const badge=o.status==="Abgeschlossen"?"done":o.status==="Storniert"?"cancelled":o.status==="Offen"?"pending":"";
+  return `<tr><td><strong>${escapeHTML(o.title)}</strong></td><td>${escapeHTML(c?c.firstName+" "+c.lastName:"Unbekannt")}</td><td>${formatDate(o.date)}</td><td><span class="badge ${badge}">${escapeHTML(o.status)}</span></td><td><div class="actions"><button class="small-btn" onclick="showOrderForm('${o.id}')">Bearbeiten</button><button class="small-btn delete" onclick="deleteOrder('${o.id}')">Löschen</button></div></td></tr>`;
+ }).join(""):'<tr><td colspan="5" class="empty">Keine Aufträge gefunden.</td></tr>';
 }
 function deleteOrder(id){
- if(!confirm('Diesen Auftrag wirklich löschen?'))return;
- orders=orders.filter(o=>o.id!==id);
- logActivity('Ein Auftrag wurde gelöscht.');
- persist();renderOrders();notify('Auftrag gelöscht.');
+ const o=orders.find(x=>x.id===id);if(!o)return;
+ if(!confirm("Diesen Auftrag wirklich löschen?"))return;
+ orders=orders.filter(x=>x.id!==id);
+ addActivity("Auftrag gelöscht: "+o.title);
+ saveData();refreshAll();toast("Auftrag gelöscht.");
 }
-function updateDashboard(){
- document.getElementById('customerCount').textContent=customers.length;
- document.getElementById('orderCount').textContent=orders.length;
- document.getElementById('openCount').textContent=orders.filter(o=>o.status==='Offen'||o.status==='In Bearbeitung').length;
- const total=orders.filter(o=>o.status!=='Storniert').reduce((s,o)=>s+Number(o.amount),0);
- document.getElementById('revenue').textContent=total.toLocaleString('de-DE',{maximumFractionDigits:2})+' €';
- document.getElementById('activityList').innerHTML=activities.length?activities.map(a=>`
- <div class="activity"><div class="activity-icon">✓</div><div><strong>${safe(a.message)}</strong><p>${safe(a.time)}</p></div></div>`).join(''):'<div class="empty">Noch keine Aktivitäten vorhanden.</div>';
- const statuses=['Offen','In Bearbeitung','Abgeschlossen','Storniert'];
- document.getElementById('statusChart').innerHTML=statuses.map(s=>{
-  const n=orders.filter(o=>o.status===s).length;
-  const pct=orders.length?Math.round(n/orders.length*100):0;
-  return `<div class="bar-row"><div class="bar-label"><span>${s}</span><strong>${n}</strong></div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
- }).join('');
+function badgeFor(status){
+ return status==="Abgeschlossen"?"done":status==="Storniert"?"cancelled":status==="Offen"?"pending":"";
 }
-
-function downloadCSV(filename,rows){
- if(!rows.length){notify('Keine Daten zum Exportieren vorhanden.');return}
- const csv='\uFEFF'+rows.map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
- const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+function renderDashboard(){
+ document.getElementById("statCustomers").textContent=customers.length;
+ document.getElementById("statOrders").textContent=orders.length;
+ document.getElementById("statOpen").textContent=orders.filter(o=>o.status==="Offen"||o.status==="In Bearbeitung").length;
+ document.getElementById("statDone").textContent=orders.filter(o=>o.status==="Abgeschlossen").length;
+ document.getElementById("recentActivities").innerHTML=activities.length?activities.slice(0,5).map(a=>`<div class="activity">${escapeHTML(a.message)} <span class="muted">· ${new Date(a.date).toLocaleString("de-DE")}</span></div>`).join(""):'<p class="muted">Noch keine Aktivitäten vorhanden.</p>';
+ const latest=[...orders].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+ document.getElementById("latestOrders").innerHTML=latest.length?latest.map(o=>{
+  const c=customers.find(x=>x.id===o.customerId);
+  return `<div class="activity"><strong>${escapeHTML(o.title)}</strong> — ${escapeHTML(c?c.firstName+" "+c.lastName:"Unbekannt")} <span class="badge ${badgeFor(o.status)}">${escapeHTML(o.status)}</span></div>`;
+ }).join(""):'<p class="muted">Noch keine Aufträge vorhanden.</p>';
+}
+function renderStatistics(){
+ document.getElementById("chartCustomers").textContent=customers.length;
+ document.getElementById("chartOrders").textContent=orders.length;
+ const statuses=["Offen","In Bearbeitung","Abgeschlossen","Storniert"];
+ const counts=statuses.map(s=>orders.filter(o=>o.status===s).length);
+ const max=Math.max(1,...counts);
+ document.getElementById("statusChart").innerHTML=statuses.map((s,i)=>`
+ <div class="bar-group"><div class="bar" style="height:${Math.max(3,counts[i]/max*135)}px" title="${counts[i]}"></div><div class="bar-label">${s}<br><strong>${counts[i]}</strong></div></div>`).join("");
+ document.getElementById("customerInsight").textContent=customers.length?`Aktuell sind ${customers.length} Kunden registriert. Insgesamt wurden ${orders.length} Aufträge erfasst.`:"Noch keine Kunden registriert. Füge einen Kunden hinzu, um Statistiken zu sehen.";
+}
+function refreshAll(){
+ renderDashboard();renderCustomers();renderOrders();renderStatistics();
+}
+function csvDownload(filename,rows){
+ const csv="\uFEFF"+rows.map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
  const url=URL.createObjectURL(blob);
- const a=document.createElement('a');a.href=url;a.download=filename;
- document.body.appendChild(a);a.click();a.remove();
- URL.revokeObjectURL(url);
- notify('CSV-Datei wurde exportiert.');
+ const a=document.createElement("a");a.href=url;a.download=filename;
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
 function exportCustomers(){
- downloadCSV('kunden.csv',[
- ['Name','E-Mail','Telefon','Registriert'],
- ...customers.map(c=>[c.name,c.email,c.phone,c.createdAt?new Date(c.createdAt).toLocaleDateString('de-DE'):''])
- ]);
+ const rows=[["Vorname","Nachname","E-Mail","Telefon","Adresse","Registriert","Notizen"],...customers.map(c=>[c.firstName,c.lastName,c.email,c.phone,c.address,c.createdAt,c.notes])];
+ csvDownload("kunden.csv",rows);toast("Kundenexport erstellt.");
 }
 function exportOrders(){
- downloadCSV('auftraege.csv',[
- ['Auftragsnummer','Kunde','Betrag EUR','Status','Datum'],
- ...orders.map(o=>[o.id,o.customerName,o.amount,o.status,o.createdAt?new Date(o.createdAt).toLocaleDateString('de-DE'):''])
- ]);
+ const rows=[["Auftrag","Kunde","Datum","Status","Beschreibung"],...orders.map(o=>{
+  const c=customers.find(x=>x.id===o.customerId);
+  return [o.title,c?c.firstName+" "+c.lastName:"Unbekannt",o.date,o.status,o.description];
+ })];
+ csvDownload("auftraege.csv",rows);toast("Auftragsexport erstellt.");
 }
-function exportAll(){exportCustomers();}
-
-updateDashboard();
+function loadDemoData(){
+ if(customers.length||orders.length){
+  if(!confirm("Vorhandene Daten durch Demo-Daten ersetzen?"))return;
+ }
+ const c1={id:uid(),firstName:"Anna",lastName:"Schmidt",email:"anna.schmidt@example.com",phone:"+49 123 456789",address:"Berlin",notes:"Beispielkundin",createdAt:dateToday()};
+ const c2={id:uid(),firstName:"Max",lastName:"Müller",email:"max.mueller@example.com",phone:"+49 987 654321",address:"Hamburg",notes:"Beispielkunde",createdAt:dateToday()};
+ const c3={id:uid(),firstName:"Sophie",lastName:"Weber",email:"sophie.weber@example.com",phone:"+49 555 111222",address:"München",notes:"Beispielkundin",createdAt:dateToday()};
+ customers=[c1,c2,c3];
+ orders=[
+  {id:uid(),title:"Website-Erstellung",customerId:c1.id,date:dateToday(),status:"In Bearbeitung",description:"Beispielauftrag"},
+  {id:uid(),title:"Software-Beratung",customerId:c2.id,date:dateToday(),status:"Offen",description:"Beispielauftrag"},
+  {id:uid(),title:"System-Update",customerId:c3.id,date:dateToday(),status:"Abgeschlossen",description:"Beispielauftrag"}
+ ];
+ activities=[];addActivity("Demo-Daten wurden geladen.");
+ saveData();refreshAll();toast("Demo-Daten erfolgreich geladen.");
+}
+function clearAllData(){
+ if(!confirm("Wirklich alle Kunden, Aufträge und Aktivitäten löschen?"))return;
+ customers=[];orders=[];activities=[];
+ saveData();refreshAll();toast("Alle Daten wurden gelöscht.");
+}
+refreshAll();
 </script>
 </body>
 </html>
